@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>👥 User Management</h2>
+
+<h3>➕ Add New User</h3>
+<div class="filters">
+    <form method="post" action="/admin/create" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; width: 100%;">
+        <input name="username" placeholder="Username" required>
+        <input type="password" name="password" placeholder="Password" required>
+        <select name="role">
+            <option value="admin">Admin</option>
+            <option value="traffic_controller">Controller</option>
+            <option value="passenger">Passenger</option>
+        </select>
+        <button type="submit" style="grid-column: 1;">Add User</button>
+    </form>
+</div>
+
+<h3>📋 Users List</h3>
+<table>
+    <tr>
+        <th>Username</th>
+        <th>Role</th>
+        <th>Action</th>
+    </tr>
+    {% for u in users %}
+    <tr>
+        <td><strong>{{u[1]}}</strong></td>
+        <td>
+            <span style="background: {% if u[2]=='admin' %}#2a5298{% elif u[2]=='traffic_controller' %}#7e22ce{% else %}#666{% endif %}; color: white; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600;">
+                {{u[2]}}
+            </span>
+        </td>
+        <td>
+            <form method="post" action="/admin/delete/{{u[0]}}" style="display:inline;">
+                <button type="submit" style="background: #d32f2f; padding: 8px 16px; font-size: 12px;">Delete</button>
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+<div class="footer">
+    <a href="/logout">🚪 Logout</a>
+</div>
+{% endblock %}
+
